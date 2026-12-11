@@ -2,7 +2,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head> 
-    <meta name="cyberssn-verify" content="1a426769dfc92ba1415e1d7636c0a15c">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CyberSSN - Website Scanner</title>
