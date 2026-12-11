@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberSSN - Website Security Scanner</title>
+
+    <!-- CyberSSN Website Ownership Verification -->
+    <meta name="cyberssn-verify" content="1a426769dfc92ba1415e1d7636c0a15c">
+
+    <meta name="description" content="CyberSSN - Website Security Scanner. Analyze website security and discover potential issues.">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            padding: 25px;
+            background: #080f1c;
+            font-size: 28px;
+            font-weight: bold;
+            color: #35e69a;
+        }
+
+        nav {
+            padding: 15px;
+            background: #172337;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        nav a:hover {
+            color: #35e69a;
+        }
+
+        main {
+            margin: 70px auto;
+            padding: 20px;
+            max-width: 900px;
+        }
+
+        h1 {
+            color: #35e69a;
+            font-size: 38px;
+        }
+
+        .description {
+            color: #cbd5e1;
+            font-size: 17px;
+        }
+
+        .scanner {
+            margin-top: 35px;
+        }
+
+        input {
+            padding: 15px;
+            width: 65%;
+            max-width: 450px;
+            border-radius: 6px;
+            border: none;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 15px 25px;
+            background: #16b981;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #059669;
+        }
+
+        .features {
+            margin-top: 70px;
+            line-height: 2.5;
+        }
+
+        .feature-box {
+            background: #1c2b40;
+            margin: 15px auto;
+            padding: 15px;
+            max-width: 600px;
+            border-radius: 8px;
+        }
+
+        .feature-box h3 {
+            color: #35e69a;
+        }
+
+        #message {
+            margin-top: 20px;
+            color: #35e69a;
+        }
+
+        footer {
+            padding: 25px;
+            background: #080f1c;
+            color: #9ca3af;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            input {
+                width: 100%;
+                margin-bottom: 12px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+
+            nav a {
+                margin: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        🛡 CyberSSN
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <main id="home">
+
+        <h1>Website Security Scanner</h1>
+
+        <p class="description">
+            Analyze website security and discover potential issues.
+        </p>
+
+        <div class="scanner">
+
+            <input
+                type="url"
+                id="website"
+                placeholder="https://example.com"
+                aria-label="Website URL"
+            >
+
+            <button onclick="startScan()">
+                Start Scan
+            </button>
+
+            <p id="message">
+                Enter a website URL to get started.
+            </p>
+
+        </div>
+
+        <section class="features" id="features">
+
+            <h2>Our Security Features</h2>
+
+            <div class="feature-box">
+                <h3>🌐 DNS Information</h3>
+                <p>Discover domain and DNS information.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>🔒 SSL Certificate Checking</h3>
+                <p>Check website HTTPS and SSL configuration.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>🛡 Security Header Analysis</h3>
+                <p>Review important website security headers.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>🔍 Technology Detection</h3>
+                <p>Identify technologies used by websites.</p>
+            </div>
+
+            <div class="feature-box">
+                <h3>📊 Security Reports</h3>
+                <p>Generate security assessment reports.</p>
+            </div>
+
+        </section>
+
+        <section id="about">
+            <h2>About CyberSSN</h2>
+            <p>
+                CyberSSN is a website security scanning project
+                designed to help website owners understand
+                their website security.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 CyberSSN. All Rights Reserved.</p>
+        <p>Website Security Scanner</p>
+    </footer>
+
+    <script>
+        function startScan() {
+
+            const website = document.getElementById("website").value;
+            const message = document.getElementById("message");
+
+            if (!website) {
+                message.textContent = "Please enter a website URL.";
+                return;
+            }
+
+            try {
+                const url = new URL(website);
+
+                if (url.protocol !== "https:" &&
+                    url.protocol !== "http:") {
+                    throw new Error("Invalid protocol");
+                }
+
+                message.textContent =
+                    "Website URL accepted: " + url.hostname +
+                    ". Scanner backend is not connected yet.";
+
+            } catch (error) {
+                message.textContent =
+                    "Please enter a valid URL, such as https://example.com";
+            }
+        }
+    </script>
+
+</body>
+</html>
